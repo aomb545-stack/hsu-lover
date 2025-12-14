@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You Hsu - From Someone Special</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* ပန်းရောင်ဖျော့ဖျော့ background */
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* အပြင်ထွက်တဲ့ အသည်းတွေ ပျောက်အောင် */
+            position: relative;
+        }
+
+        .love-container {
+            position: relative;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .love-text {
+            font-size: 4em;
+            color: #e91e63; /* အနီရဲရဲစာသား */
+            animation: pulse 1.5s infinite alternate; /* စာသား ခုန်နေအောင် */
+            position: relative;
+            z-index: 5;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* စာသား ခုန်နေတဲ့ animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* အသည်းပုံလေးတွေအတွက် */
+        .heart {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff007f; /* Heart color */
+            font-size: 2em;
+            pointer-events: none; /* Mouse က Heart ကို နှိပ်လို့မရအောင် */
+            animation: float-up 4s ease-out infinite; /* အပေါ်ကို လွင့်တက်တဲ့ animation */
+            opacity: 0;
+            z-index: 1;
+        }
+
+        /* အသည်း လွင့်တက်တဲ့ animation */
+        @keyframes float-up {
+            0% {
+                transform: translate(-50%, 0);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -600px); /* နေရာအကွာအဝေး */
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="love-container">
+        <div class="love-text">I Love You Hsu</div>
+    </div>
+
+    <script>
+        const container = document.body;
+        const loveText = document.querySelector('.love-text');
+
+        // Heart ပုံလေးတွေ ဖန်တီးတဲ့ function
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️'; // Unicode heart symbol
+            
+            // စာသားရဲ့အောက်ကနေ စဖို့ နေရာသတ်မှတ်
+            const startLeft = loveText.offsetLeft + (loveText.offsetWidth / 2);
+            const startBottom = loveText.offsetHeight + 10; // စာသားအောက် နည်းနည်းခွာ
+            
+            // Random စပြီးပေါ်မယ့် နေရာလေးတွေကို ပြင်ဆင်
+            const randomX = Math.random() * 100 - 50; // -50 ကနေ 50 အတွင်း ရွှေ့မယ်
+            
+            heart.style.left = `calc(50% + ${randomX}px)`;
+            heart.style.bottom = `-10px`; // မျက်နှာပြင်အောက်ကနေ စမယ်
+
+            // animation delay ကို Random ပေးခြင်း
+            heart.style.animationDelay = `${Math.random() * 2}s`;
+            
+            // animation speed ကို Random ပေးခြင်း
+            heart.style.animationDuration = `${3 + Math.random() * 2}s`; 
+
+            document.querySelector('.love-container').appendChild(heart);
+
+            // 5 စက္ကန့်ကြာရင် heart ကို ဖျက်ပစ်မယ် (memory မများအောင်)
+            setTimeout(() => {
+                heart.remove();
+            }, 5000); 
+        }
+
+        // Heart ကို 0.3 စက္ကန့်တိုင်း ဖန်တီးပေးမယ်
+        setInterval(createHeart, 300); 
+    </script>
+
+</body>
+</html>
